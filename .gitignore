@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+uv-cache/
+.env
+.env.*
+!.env.example
+
+# Everything downloaded lands in assets/: SimReady content (assets/simready) and
+# model weights (assets/models, about 17 GB). None of it is redistributed here.
+assets/
+
+# Jupyter autosave copies
+.ipynb_checkpoints/

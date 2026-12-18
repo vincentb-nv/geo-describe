@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geo-describe"
+version = "0.1.0"
+description = "Describe and inspect CAD, USD, and mesh geometry with NVIDIA Cosmos"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+    "openai>=1.0",
+    "usd-core>=24.0",
+    "trimesh>=4.0",
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pyvista>=0.44",
+    "scipy>=1.13.1",
+    "build123d>=0.8.0",
+    "huggingface-hub>=1.8.0",
+]
+
+[project.scripts]
+geo-describe = "geo_describe.cli:app"
+
+[project.optional-dependencies]
+# Run Cosmos on this machine instead of calling an API: `uv sync --extra local`.
+local = [
+    "torch>=2.5; python_version >= '3.10'",
+    "torchvision; python_version >= '3.10'",  # the Qwen3-VL processor imports it
+    "transformers>=5.0; python_version >= '3.10'",
+]
+
+[dependency-groups]
+dev = [
+    "ipywidgets>=8.1.9",
+    "jupyterlab>=4.5.11",
+    "pytest>=8.0",
+]
+
+# The folders in src/ (core, tools, models, ...) are the package itself, installed and
+# imported as `geo_describe`: `import geo_describe.core`. Add a line to `packages` when
+# you add a new sub-package (a folder with an __init__.py).
+[tool.setuptools]
+package-dir = { "geo_describe" = "src" }
+packages = [
+    "geo_describe",
+    "geo_describe.core",
+    "geo_describe.core.loaders",
+    "geo_describe.models",
+    "geo_describe.tools",
+    "geo_describe.tools.analyze",
+    "geo_describe.tools.download",
+    "geo_describe.tools.viewer",
+]
